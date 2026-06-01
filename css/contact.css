@@ -1,0 +1,62 @@
+/* =======================================================================
+   contact.css — Trang liên hệ & đăng ký lái thử.
+   ======================================================================= */
+
+.c-hero {
+  padding-top: calc(var(--nav-h) + 64px); padding-bottom: 24px;
+  background: radial-gradient(70% 120% at 85% -10%, var(--accent-soft), transparent 55%), var(--bg);
+}
+.c-hero-title { font-size: clamp(2.6rem, 7vw, 5rem); margin: 14px 0 18px; }
+
+.c-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: start; }
+
+/* ---- Form ---- */
+.c-form-wrap { background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 44px); position: relative; }
+.c-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+.field label { font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .1em; font-size: .82rem; color: var(--text-dim); }
+.field label i { color: var(--accent); font-style: normal; }
+.field input, .field select, .field textarea {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; color: var(--text); font-size: .98rem; outline: none;
+  transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+  width: 100%;
+}
+.field textarea { resize: vertical; min-height: 110px; font-family: var(--f-body); }
+.field input::placeholder, .field textarea::placeholder { color: var(--text-mut); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field select option, .field select optgroup { background: var(--bg-1); }
+.field .err { color: #ff6b5e; font-size: .82rem; min-height: 0; display: none; }
+.field.invalid input, .field.invalid select { border-color: #ff5a4d; }
+.field.invalid .err { display: block; }
+/* icon lịch cho input date trên nền tối */
+.field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.7); cursor: pointer; }
+
+.c-note { font-size: .82rem; color: var(--text-mut); margin-top: 16px; line-height: 1.5; }
+.btn--block { margin-top: 4px; }
+
+/* ---- Thành công ---- */
+.c-success { text-align: center; padding: 30px 10px; }
+.c-success-ic { width: 76px; height: 76px; margin: 0 auto 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent-2); animation: popin .5s var(--ease-out); }
+.c-success-ic svg { width: 38px; }
+@keyframes popin { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.c-success h2 { font-size: 2rem; margin-bottom: 12px; }
+.c-success p { color: var(--text-dim); max-width: 44ch; margin: 0 auto 26px; }
+
+/* ---- Thông tin ---- */
+.c-info { display: flex; flex-direction: column; gap: 24px; }
+.c-info-card { background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px; }
+.c-info-card h3 { font-size: 1.4rem; margin-bottom: 22px; }
+.c-info-list { display: flex; flex-direction: column; gap: 20px; }
+.c-info-list li { display: flex; gap: 14px; align-items: flex-start; }
+.c-ic { font-size: 1.3rem; flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; }
+.c-info-list b { font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--text-mut); display: block; margin-bottom: 3px; }
+.c-info-list p { color: var(--text); }
+.c-info-list a:hover { color: var(--accent-2); }
+.c-map { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; height: 280px; }
+.c-map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.4) invert(.92) hue-rotate(180deg) contrast(.9); }
+
+@media (max-width: 900px) {
+  .c-grid { grid-template-columns: 1fr; }
+  .c-row { grid-template-columns: 1fr; }
+}

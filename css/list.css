@@ -1,0 +1,71 @@
+/* =======================================================================
+   list.css — Trang danh sách xe + thanh lọc dính.
+   (Dùng lại .car-card / .feature-grid từ home.css)
+   ======================================================================= */
+
+.list-hero {
+  padding-top: calc(var(--nav-h) + 56px);
+  padding-bottom: 34px;
+  background: radial-gradient(80% 120% at 80% -10%, var(--accent-soft), transparent 60%), var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.list-hero-title { font-size: clamp(2.6rem, 7vw, 5rem); margin: 14px 0 16px; }
+
+/* ---- Thanh lọc dính ---- */
+.filter-bar {
+  position: sticky; top: 63px; z-index: 500;
+  background: rgba(10,12,16,.9);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.filter-inner { display: flex; align-items: center; gap: 26px; padding-block: 16px; flex-wrap: wrap; }
+.filter-group { display: flex; align-items: center; gap: 12px; }
+.filter-label { font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .14em; font-size: .76rem; color: var(--text-mut); white-space: nowrap; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  padding: 8px 16px; border-radius: 50px; border: 1px solid var(--line);
+  font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .06em; font-size: .85rem;
+  color: var(--text-dim); transition: .3s var(--ease); white-space: nowrap;
+}
+.chip:hover { color: #fff; border-color: var(--line-2); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.filter-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.filter-search { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 50px; background: rgba(255,255,255,.03); }
+.filter-search:focus-within { border-color: var(--line-2); }
+.filter-search svg { width: 16px; color: var(--text-dim); }
+.filter-search input { border: none; background: none; outline: none; color: var(--text); width: 130px; font-size: .9rem; }
+.filter-sort select {
+  appearance: none; -webkit-appearance: none;
+  padding: 10px 38px 10px 16px; border-radius: 50px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%239aa0ac' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--text); font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; cursor: pointer;
+}
+.filter-sort select option { background: var(--bg-1); }
+
+.result-count { font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .12em; color: var(--text-mut); margin-bottom: 24px; font-size: .9rem; }
+
+/* Badge kiểu dáng trên card */
+.car-card-media { position: relative; }
+.car-card-badge {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  padding: 5px 12px; border-radius: 50px;
+  background: rgba(8,9,12,.7); backdrop-filter: blur(6px); border: 1px solid var(--line);
+  font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; color: var(--text-dim);
+}
+
+/* Lưới 3 cột rộng hơn ở trang list */
+#carGrid.feature-grid { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 1180px) { #carGrid.feature-grid { gap: 28px; } }
+
+.no-result { text-align: center; padding: 80px 20px; }
+.no-result h3 { font-size: 1.6rem; margin-bottom: 10px; }
+.no-result .btn { margin-top: 22px; }
+
+@media (max-width: 900px) {
+  .filter-inner { gap: 16px; }
+  .filter-right { width: 100%; margin-left: 0; }
+  .filter-search input { width: 100%; }
+  .filter-search { flex: 1; }
+  #carGrid.feature-grid { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+}

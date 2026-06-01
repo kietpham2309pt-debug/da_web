@@ -1,0 +1,23 @@
+# ===== Chỉ giữ phần WEBSITE — bỏ công cụ dev & rác hệ thống =====
+
+# Công cụ build/dev (không thuộc website chạy thật)
+/tools/
+
+# Agent / IDE / hệ thống
+.agents/
+.claude/
+.vscode/
+.idea/
+
+# Node (nếu có)
+node_modules/
+
+# Rác Windows / OS
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# Log / tạm
+*.log
+*.tmp

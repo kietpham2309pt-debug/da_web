@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ &amp; Đăng ký lái thử — FLYCAR</title>
+  <meta name="description" content="Đăng ký lái thử siêu xe và liên hệ với showroom FLYCAR.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+  <main>
+    <section class="c-hero">
+      <div class="container">
+        <span class="overline" data-reveal>Liên hệ</span>
+        <h1 class="display c-hero-title" data-reveal data-reveal-delay="1">Đăng ký lái thử</h1>
+        <p class="lede" data-reveal data-reveal-delay="2">Để lại thông tin, đội ngũ FLYCAR sẽ liên hệ trong vòng 24 giờ để sắp xếp buổi lái thử riêng tư cùng chiếc xe bạn mơ ước.</p>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container c-grid">
+        <!-- FORM -->
+        <div class="c-form-wrap" data-reveal="left">
+          <form class="c-form" id="testDriveForm" novalidate>
+            <div class="c-row">
+              <div class="field">
+                <label for="fName">Họ và tên <i>*</i></label>
+                <input type="text" id="fName" name="name" placeholder="Nguyễn Văn A" required>
+                <span class="err"></span>
+              </div>
+              <div class="field">
+                <label for="fPhone">Số điện thoại <i>*</i></label>
+                <input type="tel" id="fPhone" name="phone" placeholder="09xx xxx xxx" required>
+                <span class="err"></span>
+              </div>
+            </div>
+            <div class="c-row">
+              <div class="field">
+                <label for="fEmail">Email <i>*</i></label>
+                <input type="email" id="fEmail" name="email" placeholder="email@example.com" required>
+                <span class="err"></span>
+              </div>
+              <div class="field">
+                <label for="fDate">Ngày mong muốn</label>
+                <input type="date" id="fDate" name="date">
+                <span class="err"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fCar">Mẫu xe quan tâm</label>
+              <select id="fCar" name="car"></select>
+            </div>
+            <div class="field">
+              <label for="fMsg">Lời nhắn</label>
+              <textarea id="fMsg" name="message" rows="4" placeholder="Thời gian thuận tiện, yêu cầu đặc biệt..."></textarea>
+            </div>
+            <button type="submit" class="btn btn--solid btn--block">Gửi đăng ký
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="c-note">Bằng việc gửi đăng ký, bạn đồng ý để FLYCAR liên hệ tư vấn. Đây là đồ án học tập, dữ liệu không được lưu trữ thực tế.</p>
+          </form>
+
+          <!-- Thông báo thành công -->
+          <div class="c-success" id="formSuccess" hidden>
+            <div class="c-success-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h2>Đã gửi đăng ký!</h2>
+            <p id="successMsg">Cảm ơn bạn. Chúng tôi sẽ liên hệ sớm để xác nhận lịch lái thử.</p>
+            <a href="xe.html" class="btn btn--ghost">Tiếp tục khám phá xe</a>
+          </div>
+        </div>
+
+        <!-- THÔNG TIN -->
+        <aside class="c-info" data-reveal="right">
+          <div class="c-info-card">
+            <h3>Showroom FLYCAR</h3>
+            <ul class="c-info-list">
+              <li><span class="c-ic">📍</span><div><b>Địa chỉ</b><p>140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, TP. Hồ Chí Minh</p></div></li>
+              <li><span class="c-ic">📞</span><div><b>Hotline / Zalo</b><p><a href="tel:0338274244">0338 274 244</a></p></div></li>
+              <li><span class="c-ic">✉️</span><div><b>Email</b><p><a href="mailto:kietne@mail.com">kietne@mail.com</a></p></div></li>
+              <li><span class="c-ic">🕐</span><div><b>Giờ mở cửa</b><p>Thứ 2 – Chủ nhật: 08:00 – 20:00</p></div></li>
+            </ul>
+          </div>
+          <div class="c-map">
+            <iframe title="Bản đồ FLYCAR Showroom" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.5328507948184!2d106.62947182161255!3d10.806279985192164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752be27d8b4f4d%3A0x92dcba2950430867!2sHCMC%20University%20of%20Industry%20and%20Trade!5e0!3m2!1sen!2s!4v1780313716164!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

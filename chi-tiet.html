@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết xe — FLYCAR</title>
+  <meta name="description" content="Khám phá chi tiết siêu xe với trải nghiệm xem 360°, thông số kỹ thuật và bảng màu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body class="page-hero">
+  <!-- Thanh tiến trình cuộn -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <main id="detail">
+    <!-- ============ HERO ============ -->
+    <section class="d-hero" id="dHero">
+      <div class="d-hero-bg" id="dHeroBg"></div>
+      <div class="d-hero-scrim"></div>
+      <div class="container d-hero-inner">
+        <a class="d-back" href="xe.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Bộ sưu tập
+        </a>
+        <span class="overline" id="dBrand"></span>
+        <h1 class="display d-hero-title" id="dName"></h1>
+        <p class="d-hero-tagline" id="dTagline"></p>
+        <div class="d-hero-stats" id="dHeroStats"></div>
+      </div>
+      <a href="#dStatement" class="d-scroll" aria-label="Cuộn xuống"><i></i></a>
+    </section>
+
+    <!-- ============ TUYÊN NGÔN MỞ ĐẦU ============ -->
+    <section class="d-statement" id="dStatement">
+      <div class="container">
+        <p class="d-statement-text" id="dIntro" data-reveal></p>
+      </div>
+    </section>
+
+    <!-- ============ CÁC KHỐI EDITORIAL (render động) ============ -->
+    <div id="dSections"></div>
+
+    <!-- ============ THÔNG SỐ KỸ THUẬT ============ -->
+    <section class="section d-specs" id="dSpecs">
+      <div class="container">
+        <div class="section-head">
+          <div class="left">
+            <span class="overline" data-reveal>Thông số kỹ thuật</span>
+            <h2 class="section-title" data-reveal data-reveal-delay="1">Sức mạnh trên giấy tờ</h2>
+          </div>
+        </div>
+        <div class="spec-grid" id="dSpecGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ VIEWER 360° (TÂM ĐIỂM) ============ -->
+    <section class="section d-360" id="d360Section">
+      <div class="container">
+        <div class="section-head center">
+          <div class="left">
+            <span class="overline" data-reveal>Trải nghiệm 360°</span>
+            <h2 class="section-title" data-reveal data-reveal-delay="1">Chiêm ngưỡng mọi góc cạnh</h2>
+            <p class="lede" data-reveal data-reveal-delay="2">Kéo ngang để xoay chiếc xe quanh trục — quan sát từng đường nét như đang đứng trong showroom.</p>
+          </div>
+        </div>
+        <div class="d-360-wrap" data-reveal="scale">
+          <div class="d-360-viewer" id="d360"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BẢNG MÀU ============ -->
+    <section class="section d-colors" id="dColorsSection">
+      <div class="container">
+        <div class="section-head">
+          <div class="left">
+            <span class="overline" data-reveal>Cá nhân hoá</span>
+            <h2 class="section-title" data-reveal data-reveal-delay="1">Bảng màu đặc trưng</h2>
+          </div>
+          <div class="d-color-current" data-reveal data-reveal-delay="2">
+            <span class="text-dim">Màu đã chọn</span>
+            <strong id="dColorName">—</strong>
+          </div>
+        </div>
+        <div class="d-color-stage" id="dColorStage" data-reveal="scale">
+          <img id="dColorImg" class="d-color-img" alt="Xem trước màu xe">
+        </div>
+        <div class="d-swatches" id="dSwatches" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ============ THƯ VIỆN ẢNH ============ -->
+    <section class="section d-gallery" id="dGallerySection">
+      <div class="container">
+        <div class="section-head">
+          <div class="left">
+            <span class="overline" data-reveal>Thư viện</span>
+            <h2 class="section-title" data-reveal data-reveal-delay="1">Góc nhìn cận cảnh</h2>
+          </div>
+          <div class="carousel-nav" data-reveal data-reveal-delay="2">
+            <button class="cbtn" id="dGalPrev" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="cbtn" id="dGalNext" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="d-gallery-track" id="dGallery"></div>
+    </section>
+
+    <!-- ============ CTA LÁI THỬ ============ -->
+    <section class="section d-cta" id="dCta">
+      <div class="container d-cta-inner" data-reveal="scale">
+        <span class="overline">Sẵn sàng trải nghiệm thực tế?</span>
+        <h2 class="section-title" id="dCtaTitle">Đăng ký lái thử ngay</h2>
+        <p class="lede">Để lại thông tin, đội ngũ FLYCAR sẽ liên hệ sắp xếp buổi lái thử riêng tư.</p>
+        <a class="btn btn--solid" id="dCtaBtn" href="lien-he.html">Đăng ký lái thử
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ============ XE LIÊN QUAN ============ -->
+    <section class="section section--tight d-related" id="dRelatedSection">
+      <div class="container">
+        <div class="section-head">
+          <div class="left"><span class="overline" data-reveal>Có thể bạn thích</span>
+            <h2 class="section-title" data-reveal data-reveal-delay="1">Khám phá thêm</h2></div>
+        </div>
+        <div class="feature-grid" id="dRelated"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/spin360.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

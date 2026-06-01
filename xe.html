@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ sưu tập xe — FLYCAR</title>
+  <meta name="description" content="Khám phá toàn bộ bộ sưu tập siêu xe Ferrari, Lamborghini, Porsche. Lọc theo thương hiệu, kiểu dáng và mức giá.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/list.css">
+</head>
+<body>
+  <main>
+    <!-- Tiêu đề trang -->
+    <section class="list-hero">
+      <div class="container">
+        <span class="overline" data-reveal>Bộ sưu tập</span>
+        <h1 class="display list-hero-title" data-reveal data-reveal-delay="1">Tất cả các xe</h1>
+        <p class="lede" data-reveal data-reveal-delay="2" id="listLede">Tuyển chọn những biểu tượng tốc độ từ ba thương hiệu huyền thoại.</p>
+      </div>
+    </section>
+
+    <!-- Thanh lọc (dính dưới nav) -->
+    <div class="filter-bar" id="filterBar">
+      <div class="container filter-inner">
+        <div class="filter-group" id="brandFilter" data-key="brand">
+          <span class="filter-label">Hãng</span>
+          <div class="chips"></div>
+        </div>
+        <div class="filter-group" id="bodyFilter" data-key="body">
+          <span class="filter-label">Kiểu dáng</span>
+          <div class="chips"></div>
+        </div>
+        <div class="filter-right">
+          <div class="filter-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="listSearch" placeholder="Tìm xe..." autocomplete="off">
+          </div>
+          <div class="filter-sort">
+            <select id="sortSelect" aria-label="Sắp xếp">
+              <option value="featured">Nổi bật</option>
+              <option value="price-asc">Giá: thấp → cao</option>
+              <option value="price-desc">Giá: cao → thấp</option>
+              <option value="power">Mạnh nhất</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lưới xe -->
+    <section class="section section--tight">
+      <div class="container">
+        <p class="result-count" id="resultCount"></p>
+        <div class="feature-grid" id="carGrid"></div>
+        <div class="no-result" id="noResult" hidden>
+          <h3>Không tìm thấy xe phù hợp</h3>
+          <p class="text-dim">Hãy thử bỏ bớt bộ lọc hoặc từ khoá khác.</p>
+          <button class="btn btn--ghost" id="clearFilters">Xoá bộ lọc</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>

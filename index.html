@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLYCAR — Showroom Siêu Xe Kỹ Thuật Số</title>
+  <meta name="description" content="Khám phá bộ sưu tập siêu xe Ferrari, Lamborghini và Porsche với công nghệ xem 360° và trải nghiệm trình bày sống động.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="page-hero">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-media">
+      <video id="heroVideo" autoplay muted loop playsinline poster="assets/img/hero-poster.jpg">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="container hero-inner">
+      <span class="overline" data-reveal>Ferrari · Lamborghini · Porsche</span>
+      <h1 class="display hero-title" data-reveal data-reveal-delay="1">
+        Nơi tốc độ<br>trở thành <span class="accent">nghệ thuật</span>
+      </h1>
+      <p class="lede" data-reveal data-reveal-delay="2">
+        Bước vào không gian trưng bày siêu xe kỹ thuật số. Chiêm ngưỡng từng đường nét qua công nghệ xem 360°, khám phá thông số và đăng ký lái thử ngay hôm nay.
+      </p>
+      <div class="hero-cta" data-reveal data-reveal-delay="3">
+        <a class="btn btn--solid" href="xe.html">Khám phá bộ sưu tập
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="lien-he.html">Đăng ký lái thử</a>
+      </div>
+    </div>
+    <a href="#brands" class="hero-scroll" aria-label="Cuộn xuống">
+      <span>Cuộn để khám phá</span>
+      <i></i>
+    </a>
+  </section>
+
+  <main>
+    <!-- ============ DẢI THỐNG KÊ ============ -->
+    <section class="section--tight stats-band">
+      <div class="container stats-grid">
+        <div class="stat" data-reveal><b class="count" data-to="3">0</b><span>Thương hiệu huyền thoại</span></div>
+        <div class="stat" data-reveal data-reveal-delay="1"><b class="count" data-to="9">0</b><span>Mẫu xe tuyển chọn</span></div>
+        <div class="stat" data-reveal data-reveal-delay="2"><b class="count" data-to="360">0</b><span>Góc nhìn xoay trọn</span></div>
+        <div class="stat" data-reveal data-reveal-delay="3"><b class="count" data-to="1015">0</b><span>Mã lực mạnh nhất</span></div>
+      </div>
+    </section>
+
+    <!-- ============ HÃNG XE (carousel ngang + nút <>) ============ -->
+    <section class="section" id="brands">
+      <div class="container">
+        <div class="section-head">
+          <div class="left">
+            <span class="overline" data-reveal>Thương hiệu</span>
+            <h2 class="section-title" data-reveal data-reveal-delay="1">Những huyền thoại tốc độ</h2>
+          </div>
+          <div class="carousel-nav" data-reveal data-reveal-delay="2">
+            <button class="cbtn" id="brandPrev" aria-label="Trước">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="cbtn" id="brandNext" aria-label="Sau">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="brand-track" id="brandTrack"><!-- render bởi home.js --></div>
+    </section>
+
+    <!-- ============ DÒNG XE TIÊU BIỂU ============ -->
+    <section class="section section--feature" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <div class="left">
+            <span class="overline" data-reveal>Tuyển chọn</span>
+            <h2 class="section-title" data-reveal data-reveal-delay="1">Dòng xe tiêu biểu</h2>
+          </div>
+          <a class="link-arrow" href="xe.html" data-reveal data-reveal-delay="2">Xem tất cả
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="feature-grid" id="featuredGrid"><!-- render bởi home.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ ĐIỂM NHẤN 360 ============ -->
+    <section class="section spotlight" id="spotlight360">
+      <div class="container spotlight-inner">
+        <div class="spotlight-text" data-reveal="left">
+          <span class="overline">Công nghệ trưng bày</span>
+          <h2 class="section-title">Xoay 360°<br>chạm tới từng chi tiết</h2>
+          <p class="lede">Mỗi mẫu xe được tái hiện qua chuỗi hình ảnh độ phân giải cao trên nền tối tinh khiết. Kéo để xoay, quan sát mọi góc cạnh như đang đứng ngay trong showroom.</p>
+          <a class="btn btn--solid" href="chi-tiet.html?id=ferrari-sf90">Trải nghiệm ngay
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="spotlight-visual" data-reveal="right" id="spotlightVisual">
+          <div class="spin-ring"></div>
+          <img id="spotlightCar" src="" alt="Siêu xe xoay 360 độ">
+          <span class="spin-hint">↺ Kéo để xoay</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA LÁI THỬ ============ -->
+    <section class="section cta-band">
+      <div class="container cta-inner" data-reveal="scale">
+        <h2 class="section-title">Sẵn sàng cầm lái?</h2>
+        <p class="lede">Đặt lịch lái thử và cảm nhận sức mạnh thật sự của những biểu tượng tốc độ.</p>
+        <a class="btn btn--solid" href="lien-he.html">Đăng ký lái thử ngay
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/spin360.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
