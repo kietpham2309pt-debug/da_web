@@ -83,7 +83,9 @@
 
   function cardHTML(c, i) {
     var b = API.getBrand(c.brand);
-    return '<a class="car-card" data-brand="' + c.brand + '" href="chi-tiet.html?id=' + c.id + '" data-reveal data-reveal-delay="' + ((i % 3) + 1) + '">' +
+    // Mỗi thẻ xe nằm trong 1 cột Bootstrap: 1 cột (mobile) / 2 cột (col-sm) / 3 cột (col-lg)
+    return '<div class="col-12 col-sm-6 col-lg-4">' +
+      '<a class="car-card h-100" data-brand="' + c.brand + '" href="chi-tiet.html?id=' + c.id + '" data-reveal data-reveal-delay="' + ((i % 3) + 1) + '">' +
       '<div class="car-card-media"><span class="car-card-badge">' + c.body + '</span>' +
         '<img src="' + (c.photoHero || c.hero) + '" alt="' + c.name + '" loading="lazy"></div>' +
       '<div class="car-card-info">' +
@@ -96,7 +98,7 @@
         '</div>' +
         '<div class="car-card-foot"><span class="car-card-price">' + window.fmtVnd(c.price) + '</span>' +
           '<span class="car-card-go">' + ARROW + '</span></div>' +
-      '</div></a>';
+      '</div></a></div>';
   }
 
   var grid = document.getElementById('carGrid');

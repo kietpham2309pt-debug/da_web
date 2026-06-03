@@ -60,7 +60,9 @@
     if (!feat.length) feat = API.allCars().slice(0, 3);
     grid.innerHTML = feat.map(function (c, i) {
       var b = API.getBrand(c.brand);
-      return '<a class="car-card" data-brand="' + c.brand + '" href="chi-tiet.html?id=' + c.id + '" data-reveal data-reveal-delay="' + (i + 1) + '">' +
+      // Mỗi thẻ xe nằm trong 1 cột Bootstrap: 1 cột (mobile) / 2 cột (col-sm) / 3 cột (col-lg)
+      return '<div class="col-12 col-sm-6 col-lg-4">' +
+        '<a class="car-card h-100" data-brand="' + c.brand + '" href="chi-tiet.html?id=' + c.id + '" data-reveal data-reveal-delay="' + (i + 1) + '">' +
         '<div class="car-card-media"><img src="' + (c.photoHero || c.hero) + '" alt="' + c.name + '" loading="lazy"></div>' +
         '<div class="car-card-info">' +
           '<span class="car-card-brand">' + (b ? b.name : '') + '</span>' +
@@ -72,21 +74,22 @@
           '</div>' +
           '<div class="car-card-foot"><span class="car-card-price">' + window.fmtVnd(c.price) + '</span>' +
             '<span class="car-card-go">' + ARROW + '</span></div>' +
-        '</div></a>';
+        '</div></a></div>';
     }).join('');
     if (window.APEX && window.APEX.initReveal) window.APEX.initReveal();
   }
 
   /* ---------- 3. ĐẾM SỐ LIỆU ---------- */
+  // Hiệu ứng số chạy từ 0 đến giá trị đích (data-to) trong ~1.4 giây.
   function animateCount(el) {
-    var to = parseFloat(el.getAttribute('data-to')) || 0;
-    var dur = 1400, start = null;
-    function tick(t) {
+    var to = parseFloat(el.getAttribute('data-to')) || 0; // số đích, vd 360
+    var dur = 1400, start = null;                          // thời lượng (ms)
+    function tick(t) {                                     // t: mốc thời gian rAF
       if (!start) start = t;
-      var p = Math.min((t - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
+      var p = Math.min((t - start) / dur, 1);             // tiến độ 0 → 1
+      var eased = 1 - Math.pow(1 - p, 3);                 // ease-out: nhanh rồi chậm dần
       el.textContent = Math.round(to * eased).toLocaleString('vi-VN');
-      if (p < 1) requestAnimationFrame(tick);
+      if (p < 1) requestAnimationFrame(tick);             // chưa xong thì vẽ khung tiếp
     }
     requestAnimationFrame(tick);
   }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="vi">
+<!-- data-bs-theme="dark": để các thành phần Bootstrap (form, alert...) hiển thị tông tối hợp với web -->
+<html lang="vi" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,8 @@
   <meta name="description" content="Khám phá bộ sưu tập siêu xe Ferrari, Lamborghini và Porsche với công nghệ xem 360° và trải nghiệm trình bày sống động.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Bootstrap 5 (CDN) — nạp TRƯỚC CSS riêng để CSS của ta luôn ghi đè khi trùng -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home.css">
 </head>
@@ -43,11 +46,14 @@
   <main>
     <!-- ============ DẢI THỐNG KÊ ============ -->
     <section class="section--tight stats-band">
-      <div class="container stats-grid">
-        <div class="stat" data-reveal><b class="count" data-to="3">0</b><span>Thương hiệu huyền thoại</span></div>
-        <div class="stat" data-reveal data-reveal-delay="1"><b class="count" data-to="9">0</b><span>Mẫu xe tuyển chọn</span></div>
-        <div class="stat" data-reveal data-reveal-delay="2"><b class="count" data-to="360">0</b><span>Góc nhìn xoay trọn</span></div>
-        <div class="stat" data-reveal data-reveal-delay="3"><b class="count" data-to="1015">0</b><span>Mã lực mạnh nhất</span></div>
+      <div class="container">
+        <!-- Lưới Bootstrap: 2 cột ở mobile (col-6), 4 cột từ md trở lên (col-md-3) -->
+        <div class="row g-4 text-center">
+          <div class="col-6 col-md-3 stat" data-reveal><b class="count" data-to="3">0</b><span>Thương hiệu huyền thoại</span></div>
+          <div class="col-6 col-md-3 stat" data-reveal data-reveal-delay="1"><b class="count" data-to="9">0</b><span>Mẫu xe tuyển chọn</span></div>
+          <div class="col-6 col-md-3 stat" data-reveal data-reveal-delay="2"><b class="count" data-to="360">0</b><span>Góc nhìn xoay trọn</span></div>
+          <div class="col-6 col-md-3 stat" data-reveal data-reveal-delay="3"><b class="count" data-to="1015">0</b><span>Mã lực mạnh nhất</span></div>
+        </div>
       </div>
     </section>
 
@@ -81,25 +87,29 @@
           <a class="link-arrow" href="xe.html" data-reveal data-reveal-delay="2">Xem tất cả
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="feature-grid" id="featuredGrid"><!-- render bởi home.js --></div>
+        <!-- Lưới Bootstrap: home.js bọc mỗi thẻ xe trong .col (1/2/3 cột theo màn hình) -->
+        <div class="row g-4" id="featuredGrid"><!-- render bởi home.js --></div>
       </div>
     </section>
 
     <!-- ============ ĐIỂM NHẤN 360 ============ -->
     <section class="section spotlight" id="spotlight360">
-      <div class="container spotlight-inner">
-        <div class="spotlight-text" data-reveal="left">
+      <div class="container">
+       <!-- Lưới Bootstrap: 1 cột ở mobile, 2 cột bằng nhau từ lg (col-lg-6) -->
+       <div class="row g-5 align-items-center">
+        <div class="col-lg-6 spotlight-text" data-reveal="left">
           <span class="overline">Công nghệ trưng bày</span>
           <h2 class="section-title">Xoay 360°<br>chạm tới từng chi tiết</h2>
           <p class="lede">Mỗi mẫu xe được tái hiện qua chuỗi hình ảnh độ phân giải cao trên nền tối tinh khiết. Kéo để xoay, quan sát mọi góc cạnh như đang đứng ngay trong showroom.</p>
           <a class="btn btn--solid" href="chi-tiet.html?id=ferrari-sf90">Trải nghiệm ngay
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="spotlight-visual" data-reveal="right" id="spotlightVisual">
+        <div class="col-lg-6 spotlight-visual" data-reveal="right" id="spotlightVisual">
           <div class="spin-ring"></div>
           <img id="spotlightCar" src="" alt="Siêu xe xoay 360 độ">
           <span class="spin-hint">↺ Kéo để xoay</span>
         </div>
+       </div>
       </div>
     </section>
 
@@ -114,6 +124,8 @@
     </section>
   </main>
 
+  <!-- Bootstrap JS bundle (cho các thành phần tương tác của Bootstrap) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/site.js"></script>
   <script src="js/spin360.js"></script>

@@ -84,6 +84,14 @@ input, select, textarea { font: inherit; color: inherit; }
 ul { list-style: none; }
 ::selection { background: var(--accent); color:#fff; }
 
+/* Trung hoà "Reboot" của Bootstrap:
+   Bootstrap tự thêm margin-bottom cho h1..h6, p, ul... bằng selector cấp thẻ
+   (mạnh hơn reset *{margin:0} ở trên), làm xô lệch khoảng cách thiết kế.
+   Đưa các thẻ này về 0 để giao diện giữ nguyên như khi chưa có Bootstrap.
+   Vẫn dùng đầy đủ lưới (.row/.col) và thành phần Bootstrap bình thường. */
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
 /* Scrollbar tối */
 ::-webkit-scrollbar { width: 11px; height: 11px; }
 ::-webkit-scrollbar-track { background: var(--bg); }

@@ -37,11 +37,13 @@
   var hideTrans = function () { trans.classList.add('hide'); };
   window.addEventListener('load', function () { setTimeout(hideTrans, 180); });
   setTimeout(hideTrans, 2200); // an toàn: không để overlay nán lại nếu ảnh/video tải chậm
-  // Chặn link nội bộ để fade trước khi điều hướng
+  // Chuyển trang mượt: khi bấm 1 link nội bộ, hiện lại overlay (fade) rồi mới
+  // đổi trang, tạo cảm giác chuyển cảnh thay vì "nháy trắng" mặc định.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href');
+    // Bỏ qua: link mở tab mới, neo #, link ngoài (http), email, điện thoại
     if (!href || a.target === '_blank' || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel')) return;
     e.preventDefault();
     trans.classList.remove('hide');
@@ -171,15 +173,16 @@
   }).join('');
   var footer = el(
     '<footer class="site-footer"><div class="container">' +
-      '<div class="footer-grid">' +
-        '<div class="footer-brand">' +
+      // Lưới Bootstrap cho footer: mobile co lại 1-2 cột, từ lg trải đều thành hàng ngang
+      '<div class="row g-4 pb-5">' +
+        '<div class="col-12 col-lg-5 footer-brand">' +
           '<a class="brand-logo" href="index.html">' + IC.mark + '<span>' + BRAND_NAME + '</span></a>' +
           '<p>Không gian trưng bày siêu xe kỹ thuật số — nơi quy tụ những biểu tượng tốc độ của Ferrari, Lamborghini và Porsche. Khám phá từng đường nét qua công nghệ xem 360°.</p>' +
           '<div class="socials">' + social + '</div>' +
         '</div>' +
-        '<div class="footer-col"><h5>Thương hiệu</h5>' + brandLinks + '</div>' +
-        '<div class="footer-col"><h5>Khám phá</h5><a href="index.html">Trang chủ</a><a href="xe.html">Tất cả xe</a><a href="lien-he.html">Đăng ký lái thử</a></div>' +
-        '<div class="footer-col"><h5>Liên hệ</h5><a href="tel:0338274244">0338 274 244</a><a href="mailto:kietne@mail.com">kietne@mail.com</a><a href="https://maps.app.goo.gl/" target="_blank" rel="noopener">140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, TP.HCM</a></div>' +
+        '<div class="col-6 col-lg footer-col"><h5>Thương hiệu</h5>' + brandLinks + '</div>' +
+        '<div class="col-6 col-lg footer-col"><h5>Khám phá</h5><a href="index.html">Trang chủ</a><a href="xe.html">Tất cả xe</a><a href="lien-he.html">Đăng ký lái thử</a></div>' +
+        '<div class="col-12 col-lg footer-col"><h5>Liên hệ</h5><a href="tel:0338274244">0338 274 244</a><a href="mailto:kietne@mail.com">kietne@mail.com</a><a href="https://maps.app.goo.gl/" target="_blank" rel="noopener">140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, TP.HCM</a></div>' +
       '</div>' +
       '<div class="footer-bottom">' +
         '<span>© 2026 FLYCAR — Đồ án Thiết kế Web.</span>' +
@@ -229,11 +232,21 @@
      4. REVEAL ON SCROLL
      ===================================================================== */
   function initReveal() {
+    // Hiệu ứng "hiện dần khi cuộn tới": phần tử có thuộc tính data-reveal ban đầu
+    // bị ẩn/đẩy lệch (xem CSS [data-reveal]); khi cuộn tới sẽ thêm class .in để hiện.
     var els = document.querySelectorAll('[data-reveal]');
+    // Trình duyệt cũ không hỗ trợ IntersectionObserver → hiện hết luôn (dự phòng).
     if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    // IntersectionObserver: theo dõi phần tử nào lọt vào màn hình mà không cần
+    // tự tính toạ độ khi cuộn (nhẹ và mượt hơn lắng nghe sự kiện scroll).
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {            // phần tử đã vào vùng nhìn thấy
+          en.target.classList.add('in');    // thêm class để chạy hiệu ứng hiện
+          io.unobserve(en.target);          // hiện 1 lần rồi thôi theo dõi (tối ưu)
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }); // hiện khi thấy ~12% phần tử
     els.forEach(function (e) { io.observe(e); });
   }
   // Cho phép trang động gọi lại sau khi render

@@ -114,17 +114,19 @@
       self.root.classList.add('grabbing');
       if (self._inertia) cancelAnimationFrame(self._inertia);
     }
+    // Ý tưởng xoay 360: gom quãng kéo chuột (acc). Cứ mỗi 'sensitivity' px thì
+    // nhảy sang 1 khung ảnh kế tiếp → lướt qua 36 ảnh tạo cảm giác xe xoay tròn.
     function move(e) {
       if (!self.dragging) return;
       var x = getX(e);
-      var dx = x - self.lastX;
+      var dx = x - self.lastX;        // quãng vừa kéo so với lần trước
       self.lastX = x;
-      self.acc += dx;
-      self.velocity = dx;
-      var steps = Math.trunc(self.acc / self.sensitivity);
+      self.acc += dx;                 // cộng dồn quãng kéo
+      self.velocity = dx;             // lưu vận tốc để "trượt quán tính" khi thả
+      var steps = Math.trunc(self.acc / self.sensitivity); // đủ px thì sang mấy khung
       if (steps !== 0) {
         self._show(self.index - steps); // kéo phải → quay theo chiều thuận
-        self.acc -= steps * self.sensitivity;
+        self.acc -= steps * self.sensitivity; // trừ phần đã dùng, giữ phần dư
       }
       if (e.cancelable) e.preventDefault();
     }

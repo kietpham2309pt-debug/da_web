@@ -17,11 +17,15 @@
 .field label { font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .1em; font-size: .82rem; color: var(--text-dim); }
 .field label i { color: var(--accent); font-style: normal; }
 .field input, .field select, .field textarea {
-  background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+  /* dùng background-color (không phải shorthand) để KHÔNG xoá mất mũi tên caret
+     mà .form-select của Bootstrap vẽ bằng background-image */
+  background-color: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px 16px; color: var(--text); font-size: .98rem; outline: none;
   transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
   width: 100%;
 }
+/* chừa chỗ bên phải cho caret của .form-select (Bootstrap) */
+.field select.form-select { padding-right: 42px; }
 .field textarea { resize: vertical; min-height: 110px; font-family: var(--f-body); }
 .field input::placeholder, .field textarea::placeholder { color: var(--text-mut); }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }

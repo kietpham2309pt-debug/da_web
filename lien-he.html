@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,8 @@
   <meta name="description" content="Đăng ký lái thử siêu xe và liên hệ với showroom FLYCAR.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Bootstrap 5 (CDN) — nạp TRƯỚC CSS riêng để CSS của ta luôn ghi đè khi trùng -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/contact.css">
 </head>
@@ -21,49 +23,53 @@
     </section>
 
     <section class="section--tight">
-      <div class="container c-grid">
-        <!-- FORM -->
-        <div class="c-form-wrap" data-reveal="left">
+      <div class="container">
+       <!-- Lưới Bootstrap: form rộng hơn (col-lg-7), khối thông tin bên phải (col-lg-5) -->
+       <div class="row g-4">
+        <!-- FORM — dùng các thành phần form của Bootstrap: form-label, form-control, form-select -->
+        <div class="col-lg-7 c-form-wrap" data-reveal="left">
           <form class="c-form" id="testDriveForm" novalidate>
-            <div class="c-row">
-              <div class="field">
-                <label for="fName">Họ và tên <i>*</i></label>
-                <input type="text" id="fName" name="name" placeholder="Nguyễn Văn A" required>
+            <!-- Hàng 2 cột bằng lưới Bootstrap (col-sm-6) -->
+            <div class="row g-3">
+              <div class="col-sm-6 field">
+                <label class="form-label" for="fName">Họ và tên <i>*</i></label>
+                <input type="text" class="form-control" id="fName" name="name" placeholder="Nguyễn Văn A" required>
                 <span class="err"></span>
               </div>
-              <div class="field">
-                <label for="fPhone">Số điện thoại <i>*</i></label>
-                <input type="tel" id="fPhone" name="phone" placeholder="09xx xxx xxx" required>
-                <span class="err"></span>
-              </div>
-            </div>
-            <div class="c-row">
-              <div class="field">
-                <label for="fEmail">Email <i>*</i></label>
-                <input type="email" id="fEmail" name="email" placeholder="email@example.com" required>
-                <span class="err"></span>
-              </div>
-              <div class="field">
-                <label for="fDate">Ngày mong muốn</label>
-                <input type="date" id="fDate" name="date">
+              <div class="col-sm-6 field">
+                <label class="form-label" for="fPhone">Số điện thoại <i>*</i></label>
+                <input type="tel" class="form-control" id="fPhone" name="phone" placeholder="09xx xxx xxx" required>
                 <span class="err"></span>
               </div>
             </div>
-            <div class="field">
-              <label for="fCar">Mẫu xe quan tâm</label>
-              <select id="fCar" name="car"></select>
+            <div class="row g-3">
+              <div class="col-sm-6 field">
+                <label class="form-label" for="fEmail">Email <i>*</i></label>
+                <input type="email" class="form-control" id="fEmail" name="email" placeholder="email@example.com" required>
+                <span class="err"></span>
+              </div>
+              <div class="col-sm-6 field">
+                <label class="form-label" for="fDate">Ngày mong muốn</label>
+                <input type="date" class="form-control" id="fDate" name="date">
+                <span class="err"></span>
+              </div>
             </div>
             <div class="field">
-              <label for="fMsg">Lời nhắn</label>
-              <textarea id="fMsg" name="message" rows="4" placeholder="Thời gian thuận tiện, yêu cầu đặc biệt..."></textarea>
+              <label class="form-label" for="fCar">Mẫu xe quan tâm</label>
+              <select class="form-select" id="fCar" name="car"></select>
+            </div>
+            <div class="field">
+              <label class="form-label" for="fMsg">Lời nhắn</label>
+              <textarea class="form-control" id="fMsg" name="message" rows="4" placeholder="Thời gian thuận tiện, yêu cầu đặc biệt..."></textarea>
             </div>
             <button type="submit" class="btn btn--solid btn--block">Gửi đăng ký
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <p class="c-note">Bằng việc gửi đăng ký, bạn đồng ý để FLYCAR liên hệ tư vấn. Đây là đồ án học tập, dữ liệu không được lưu trữ thực tế.</p>
+            <!-- Thành phần Alert của Bootstrap -->
+            <p class="c-note alert alert-secondary" role="alert">Bằng việc gửi đăng ký, bạn đồng ý để FLYCAR liên hệ tư vấn. Đây là đồ án học tập, dữ liệu không được lưu trữ thực tế.</p>
           </form>
 
-          <!-- Thông báo thành công -->
-          <div class="c-success" id="formSuccess" hidden>
+          <!-- Thông báo thành công (hiện ra khi gửi form hợp lệ) -->
+          <div class="c-success" id="formSuccess" role="alert" hidden>
             <div class="c-success-ic">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
             </div>
@@ -74,7 +80,7 @@
         </div>
 
         <!-- THÔNG TIN -->
-        <aside class="c-info" data-reveal="right">
+        <aside class="col-lg-5 c-info" data-reveal="right">
           <div class="c-info-card">
             <h3>Showroom FLYCAR</h3>
             <ul class="c-info-list">
@@ -88,10 +94,13 @@
             <iframe title="Bản đồ FLYCAR Showroom" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.5328507948184!2d106.62947182161255!3d10.806279985192164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752be27d8b4f4d%3A0x92dcba2950430867!2sHCMC%20University%20of%20Industry%20and%20Trade!5e0!3m2!1sen!2s!4v1780313716164!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </aside>
+       </div>
       </div>
     </section>
   </main>
 
+  <!-- Bootstrap JS bundle (cho các thành phần tương tác của Bootstrap) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/site.js"></script>
   <script src="js/contact.js"></script>
